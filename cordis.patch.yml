@@ -1,0 +1,9 @@
+# @local/dsh-migrate —— Host 半：5 个模型工具，全部围绕「换电脑」。
+#
+# 不需要面板、不需要路由：这是给 AI 用的工具，不是给人点的页面。
+# tools: false 时整个插件不挂任何东西（等于关掉）。
+- insert:
+    - id: dsh-migrate
+      name: '@local/dsh-migrate'
+      config:
+        tools: true

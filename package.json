@@ -1,0 +1,60 @@
+{
+  "name": "@local/dsh-migrate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH 全面搬家插件：清单式导出 / 校验 / 导入（profile、插件、技能、预设、凭据提醒）+ 工作区源码打包 + 7z 归档 + 路径占位符化。换电脑一条命令还原，不搬 4.5 GB 垃圾、不把令牌打进包。",
+  "exports": {
+    ".": "./index.js",
+    "./snapshot": "./lib/snapshot.js",
+    "./deps": "./lib/deps.js",
+    "./paths": "./lib/paths.js",
+    "./workspace": "./lib/workspace.js",
+    "./archive": "./lib/archive.js",
+    "./restore": "./lib/restore.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "skills",
+    "README.md"
+  ],
+  "dsh": {
+    "forge": {
+      "effects": [
+        "fs:read:<DSH_HOME>（profile 配置、skills、.agent-presets、link 源目录的 .git）",
+        "fs:read:<workspace>（扫描源码，跳过 node_modules/.git/构建产物）",
+        "fs:write:<out>（导出目录：manifest.json + snapshots/ + 可选 7z 归档）",
+        "fs:write:<DSH_HOME>（仅在 import 时写 profile 配置与根散文件，写前逐字节备份）",
+        "child:7z（可选，只在打包归档时调用；找不到就跳过）",
+        "child:pnpm（可选，只在 import 时执行 install）"
+      ],
+      "source": "local:G:/AI PGRM/DSH/plugins/dsh-migrate"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wodaimnd/dsh-migrate.git"
+  },
+  "homepage": "https://github.com/wodaimnd/dsh-migrate#readme",
+  "bugs": {
+    "url": "https://github.com/wodaimnd/dsh-migrate/issues"
+  },
+  "license": "MIT",
+  "author": "Kewei Chen <wodaimnd@users.noreply.github.com>",
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "migration",
+    "backup"
+  ],
+  "scripts": {
+    "test": "node --test --test-force-exit \"tests/*.test.mjs\""
+  }
+}
